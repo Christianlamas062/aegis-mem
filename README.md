@@ -151,3 +151,16 @@ cp .env.example .env
 docker compose up --build -d
 curl http://localhost:8000/health
 ```
+
+---
+
+## 🛡️ Quickstart Self-Hosted (One-Command Docker) & Aegis Ecosystem
+
+For full-stack runtime security alongside **`aegis-mem`**, deploy the unified 4-service Aegis Zero-Trust Control Plane (`aegis-action-firewall`, `aegis-rag-ingest`, `aegis-tenant-vault`, `aegis-control-plane`) from [aegis-control-plane/README.md](../aegis-control-plane/README.md) and **[deploy/README_SELF_HOSTED.md](../aegis-control-plane/deploy/README_SELF_HOSTED.md)**:
+
+```bash
+cd ../aegis-control-plane/deploy
+./start.sh   # Windows PowerShell: ./start.ps1
+```
+
+Cross-runtime causal receipts (`outbound_request` → `downstream_receipt` → `host_forensic_bundle`) are verified deterministically across Python ↔ TypeScript using **RFC 8785 (JCS) + Role-Bound Ed25519** in [test_cross_runtime_handoff_jcs.py](../aegis-tenant-vault/tests/test_cross_runtime_handoff_jcs.py) (strict UTF-16 key ordering, explicit `float`/`NaN`/`Infinity` rejection, and `SignerRoleMismatchError` protection against role-swap attacks).
